@@ -32,7 +32,7 @@ addEventListener('keydown',function(e){var k=e.key;
  else if(k==='i'){sec(v||0,1.7)}
  else if(k==='j'){each(function(w){w.scrollBy({top:.85*w.innerHeight,behavior:'instant'})});lab.textContent='down'}
  else if(k==='k'){each(function(w){w.scrollBy({top:-.85*w.innerHeight,behavior:'instant'})});lab.textContent='up'}
- else if(k==='x'){each(function(w,d){var e=d.createElement('style');e.textContent='*,*::before,*::after{transition:none!important;animation:none!important}';d.head.appendChild(e)});lab.textContent='still'}
+ else if(k==='x'){each(function(w,d){var e=d.createElement('style');e.textContent='*,*::before,*::after{transition:none!important;animation:none!important}.splash{display:none!important}';d.head.appendChild(e)});lab.textContent='still'}
  else if(k==='n'){st=v!==null?v:st+1;story(st)}
  else if(k==='b'){sx=v!==null?v:sx+1;sec(sx,0)}
  else if(k==='z'){to(function(){return 0});lab.textContent='top'}
