@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Phone check</title>
+<style>
+body{margin:0;background:#e9e9ee;font:12px/1.2 system-ui,sans-serif}
+.row{display:flex;gap:14px;padding:10px;align-items:flex-start}
+.f{background:#fff}
+.f p{margin:0 0 4px;color:#333}
+iframe{display:block;border:1px solid #999;background:#fff}
+</style></head><body>
+<div class="row" aria-hidden="true" id="row"></div>
+<script>
+(function(){
+var sizes=[[360,620],[390,664],[430,740]],row=document.getElementById('row'),frames=[],cur='';
+function opts(){var o={src:'/',y:'',s:'',x:''};location.hash.slice(1).split('&').forEach(function(p){var i=p.indexOf('=');if(i>0)o[p.slice(0,i)]=decodeURIComponent(p.slice(i+1))});return o}
+function place(f,o){try{var w=f.contentWindow,d=w.document,top=0;
+ if(o.s){var el=d.getElementById(o.s);if(el)top=el.getBoundingClientRect().top+w.scrollY}
+ if(o.y)top+=parseFloat(o.y)*w.innerHeight;
+ d.documentElement.style.scrollBehavior='auto';w.scrollTo(0,top);
+ if(o.x){d.querySelectorAll('.z-sw').forEach(function(e){e.scrollLeft=parseFloat(o.x)})}
+}catch(e){}}
+function go(){var o=opts();
+ if(o.src!==cur){cur=o.src;row.innerHTML='';frames=[];sizes.forEach(function(z){var b=document.createElement('div');b.className='f';
+  var p=document.createElement('p');p.textContent=z[0]+' x '+z[1];var f=document.createElement('iframe');f.width=z[0];f.height=z[1];
+  f.onload=function(){setTimeout(function(){place(f,opts())},2600)};f.src=o.src;b.appendChild(p);b.appendChild(f);row.appendChild(b);frames.push(f)})}
+ else frames.forEach(function(f){place(f,o)})}
+window.addEventListener('hashchange',go);go();
+})();
+</script></body></html>
