@@ -2,29 +2,32 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <title>Phone check</title>
-<style>
-body{margin:0;background:#e9e9ee;font:12px/1.2 system-ui,sans-serif}
-.row{display:flex;gap:14px;padding:10px;align-items:flex-start}
-.f{background:#fff}
-.f p{margin:0 0 4px;color:#333}
-iframe{display:block;border:1px solid #999;background:#fff}
-</style></head><body>
-<div class="row" aria-hidden="true" id="row"></div>
+<style>body{margin:0;background:#e9e9ee;font:12px/1.2 system-ui,sans-serif}#lab{margin:0;padding:2px 6px;color:#333}</style></head><body>
+<p id="lab">-</p>
+<div id="host"></div>
 <script>
 (function(){
-var sizes=[[360,620],[390,664],[430,740]],row=document.getElementById('row'),frames=[],cur='';
-function opts(){var o={src:'/',y:'',s:'',x:''};location.hash.slice(1).split('&').forEach(function(p){var i=p.indexOf('=');if(i>0)o[p.slice(0,i)]=decodeURIComponent(p.slice(i+1))});return o}
-function place(f,o){try{var w=f.contentWindow,d=w.document,top=0;
- if(o.s){var el=d.getElementById(o.s);if(el)top=el.getBoundingClientRect().top+w.scrollY}
- if(o.y)top+=parseFloat(o.y)*w.innerHeight;
- d.documentElement.style.scrollBehavior='auto';w.scrollTo(0,top);
- if(o.x){d.querySelectorAll('.z-sw').forEach(function(e){e.scrollLeft=parseFloat(o.x)})}
-}catch(e){}}
-function go(){var o=opts();
- if(o.src!==cur){cur=o.src;row.innerHTML='';frames=[];sizes.forEach(function(z){var b=document.createElement('div');b.className='f';
-  var p=document.createElement('p');p.textContent=z[0]+' x '+z[1];var f=document.createElement('iframe');f.width=z[0];f.height=z[1];
-  f.onload=function(){setTimeout(function(){place(f,opts())},2600)};f.src=o.src;b.appendChild(p);b.appendChild(f);row.appendChild(b);frames.push(f)})}
- else frames.forEach(function(f){place(f,o)})}
-window.addEventListener('hashchange',go);go();
+var sizes=[[360,620],[390,664],[430,740]],srcs=['/t/','/t/ar/','/','/ar/'],si=0,ki=0,frames=[];
+var stops=[['',0],['',.9],['',1.75],['',3.45],['',5.15],['',6],['',8.55],['',10.2],
+ ['goal',0],['paper',0],['paper',1],['menu',0],['menu',.8],['menu',1.6],['menu',2.4],
+ ['loyalty',0],['loyalty',.8],['loyalty',1.6],['loyalty',2.4],['loyalty',3.2],
+ ['social',0],['social',.8],['social',1.6],['social',2.4],
+ ['control',0],['control',.8],['control',1.6],['control',2.4],['control',3.2],['control',4],
+ ['showcase',0],['departments',0],['office',0],['office',1],['integrations',0],['integrations',.8],['integrations',1.6],
+ ['who',0],['qatar',0],['start',0],['pricing',0],['faq',0],['contact',0],['contact',.8]];
+var root=document.getElementById('host').attachShadow({mode:'closed'}),lab=document.getElementById('lab');
+var row=document.createElement('div');row.style.cssText='display:flex;gap:10px;padding:0 6px;align-items:flex-start';root.appendChild(row);
+function place(f){try{var w=f.contentWindow,d=w.document,st=stops[ki],top=0;
+ if(st[0]){var el=d.getElementById(st[0]);if(el)top=el.getBoundingClientRect().top+w.scrollY}
+ top+=st[1]*w.innerHeight;d.documentElement.style.scrollBehavior='auto';w.scrollTo(0,top)}catch(e){}}
+function label(){lab.textContent=srcs[si]+'  stop '+ki+' '+stops[ki][0]+'+'+stops[ki][1]}
+function load(){row.innerHTML='';frames=[];sizes.forEach(function(z){var f=document.createElement('iframe');f.width=z[0]+15;f.height=z[1];
+ f.style.cssText='display:block;border:1px solid #999;background:#fff;flex:none';f.onload=function(){setTimeout(function(){place(f)},2600)};f.src=srcs[si]+'?c='+Date.now();row.appendChild(f);frames.push(f)});label()}
+document.addEventListener('keydown',function(e){
+ if(e.key==='n')ki=Math.min(stops.length-1,ki+1);else if(e.key==='p')ki=Math.max(0,ki-1);
+ else if(e.key==='a'){si=(si+1)%srcs.length;load();return}
+ else if(e.key==='z'){ki=0}else return;
+ frames.forEach(place);label()});
+load();
 })();
 </script></body></html>
