@@ -1516,11 +1516,47 @@ img.z-ig-i{display:block;width:44px;height:44px;border-radius:12px;background:no
 .z-sw-tip::after{content:"";flex:none;width:22px;height:2px;border-radius:2px;background:currentColor;opacity:.6}
 .z-night .z-sw-tip{color:#BCA6FF}
 }
+
+.z-mc,.z-mv{display:none}
+@media (max-width:640px){
+.z-sw,.z-sw-tip{display:none}
+.z-mv{display:block;margin:0 0 6px;text-align:center}
+.z-mv-i{display:inline-block;max-width:100%;height:auto;filter:drop-shadow(0 12px 20px rgba(75,46,131,.16))}
+.z-mc{display:block;max-width:100%;height:auto;margin:16px auto 2px;filter:drop-shadow(0 10px 18px rgba(75,46,131,.16))}
+.z-night .z-mc{filter:drop-shadow(0 12px 22px rgba(0,0,0,.4))}
+}
+
+html{overflow-x:hidden}
+.showcase{overflow:hidden}
+@supports (overflow:clip){.showcase{overflow:visible;overflow-x:clip}}
+
+@media (max-width:640px) and (orientation:portrait){
+.js .flow.story .pin{padding:70px 16px 44px;gap:10px}
+.js .flow.story .rail{inset-inline-start:16px;bottom:18px}
+.js .flow.story .caps{min-height:0}
+.js .flow.story .who{font-size:11.5px;letter-spacing:.12em;gap:10px}
+html[lang="ar"].js .flow.story .who{font-size:13px;letter-spacing:0}
+.js .flow.story h3,.js .flow.story .open h1{font-size:clamp(25px,7.6vw,34px);margin-block:8px 8px}
+html[lang="ar"].js .flow.story h3,html[lang="ar"].js .flow.story .open h1{font-size:clamp(23px,6.6vw,30px);line-height:1.25}
+.js .flow.story .txt{font-size:15px;line-height:1.48}
+.js .flow.story .open .txt{display:none}
+.js .flow.story .open .z-pills{margin-top:10px;gap:6px}
+.js .flow.story .open .z-pills li{padding:6px 11px;font-size:12.5px}
+.js .flow.story .fcap .cta{margin-top:12px}
+.js .flow.story .btn{min-height:46px}
+.js .story .scene>.shot{width:min(100%,calc((100vh - 376px)*var(--r,1.2)));width:min(100%,calc((100svh - 376px)*var(--r,1.2)))}
+}
+@supports (width:1cqw){
+@media (max-width:640px) and (orientation:portrait){
+.js .flow.story .scenes{container-type:size}
+.js .story .scene>.shot{width:min(100cqw,calc(100cqh*var(--r,1.2)))}
+}
+}
 /* ---- live pages ---- */
 a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
 .wa[hidden]{display:none}
 .z-reach a.mail{color:inherit;text-decoration:none}
-.z-form .hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
+.z-form .hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1655,10 +1691,11 @@ a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
     </div>
     <div class="z-sw rv"><img class="z-mn-pic" src="/images/home/dish.webp" width="1920" height="864" alt="One dish in MiM: a sea bass crudo with its recipe and the cost of each ingredient, the cost of a portion, the margin and food cost, its allergens on the GCC list of 14, and its nutrition per portion. Sample data." loading="lazy" decoding="async"></div>
     <p class="z-sw-tip" aria-hidden="true">Swipe to see more</p>
+    <div class="z-mv rv"><img class="z-mv-i" src="/images/home/m-mn-0.webp" width="300" height="446" alt="One dish in MiM: a sea bass crudo with its recipe and the cost of each ingredient, the cost of a portion, the margin and food cost, its allergens on the GCC list of 14, and its nutrition per portion. Sample data." loading="lazy" decoding="async"></div>
     <ol class="z-mn-list">
-      <li class="rv" style="--d:0.00s"><span class="z-mn-n" aria-hidden="true">01</span><h3>Costing</h3><p>Each recipe gives the cost of a portion and the margin on its menu price.</p></li>
-      <li class="rv" style="--d:0.06s"><span class="z-mn-n" aria-hidden="true">02</span><h3>Allergy declaration</h3><p>Every ingredient is answered against the 14 GCC allergen categories. A blank is never treated as safe.</p></li>
-      <li class="rv" style="--d:0.12s"><span class="z-mn-n" aria-hidden="true">03</span><h3>Nutrition</h3><p>Energy, protein, carbohydrates and fat for every dish on the menu.</p></li>
+      <li class="rv" style="--d:0.00s"><span class="z-mn-n" aria-hidden="true">01</span><h3>Costing</h3><p>Each recipe gives the cost of a portion and the margin on its menu price.</p><img class="z-mc" src="/images/home/m-mn-1.webp" width="400" height="480" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.06s"><span class="z-mn-n" aria-hidden="true">02</span><h3>Allergy declaration</h3><p>Every ingredient is answered against the 14 GCC allergen categories. A blank is never treated as safe.</p><img class="z-mc" src="/images/home/m-mn-2.webp" width="348" height="232" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.12s"><span class="z-mn-n" aria-hidden="true">03</span><h3>Nutrition</h3><p>Energy, protein, carbohydrates and fat for every dish on the menu.</p><img class="z-mc" src="/images/home/m-mn-3.webp" width="348" height="232" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
     </ol>
   </div>
 </section>
@@ -1676,10 +1713,10 @@ a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
     <p class="z-sw-tip" aria-hidden="true">Swipe to see more</p>
     <ol class="z-ly-steps">
       <li class="rv" style="--d:0.00s"><span class="z-ly-n" aria-hidden="true">01</span><h3>Points on every bill</h3><p>Every paid bill earns points. The guest adds your card from the bill, with no separate app.</p></li>
-      <li class="rv" style="--d:0.05s"><span class="z-ly-n" aria-hidden="true">02</span><h3>AI picks who to invite</h3><p>MiM's AI sees who has stopped coming and suggests a win-back offer for them.</p></li>
-      <li class="rv" style="--d:0.10s"><span class="z-ly-n" aria-hidden="true">03</span><h3>You approve</h3><p>Nothing reaches a guest without the owner's tap.</p></li>
-      <li class="rv" style="--d:0.15s"><span class="z-ly-n" aria-hidden="true">04</span><h3>It lands on their phone</h3><p>The approved offer shows on the guest's phone, on your own card.</p></li>
-      <li class="rv" style="--d:0.20s"><span class="z-ly-n" aria-hidden="true">05</span><h3>You see what it sold</h3><p>Results are counted at the till, during the offer against before.</p></li>
+      <li class="rv" style="--d:0.05s"><span class="z-ly-n" aria-hidden="true">02</span><h3>AI picks who to invite</h3><p>MiM's AI sees who has stopped coming and suggests a win-back offer for them.</p><img class="z-mc" src="/images/home/m-ly-2.webp" width="350" height="330" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.10s"><span class="z-ly-n" aria-hidden="true">03</span><h3>You approve</h3><p>Nothing reaches a guest without the owner's tap.</p><img class="z-mc" src="/images/home/m-ly-3.webp" width="250" height="72" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.15s"><span class="z-ly-n" aria-hidden="true">04</span><h3>It lands on their phone</h3><p>The approved offer shows on the guest's phone, on your own card.</p><img class="z-mc" src="/images/home/m-ly-4.webp" width="216" height="454" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.20s"><span class="z-ly-n" aria-hidden="true">05</span><h3>You see what it sold</h3><p>Results are counted at the till, during the offer against before.</p><img class="z-mc" src="/images/home/m-ly-5.webp" width="350" height="416" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
     </ol>
   </div>
 </section>
@@ -1696,10 +1733,10 @@ a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="z-sw rv"><img class="z-sm-pic" src="/images/home/social.webp" width="1920" height="864" alt="The MiM social media dashboard: comments and reviews from Instagram, Google, TikTok and Facebook in one place, a chart showing which day a dish sells most with a suggested time to post, a search across every page, and the week's posts published to every page from MiM. Sample data." loading="lazy" decoding="async"></div>
     <p class="z-sw-tip" aria-hidden="true">Swipe to see more</p>
     <ol class="z-sm-list">
-      <li class="rv" style="--d:0.00s"><span class="z-sm-n" aria-hidden="true">01</span><h3>Eyes on everything</h3><p>Comments and reviews from every page land in one place, in Arabic or English.</p></li>
-      <li class="rv" style="--d:0.06s"><span class="z-sm-n" aria-hidden="true">02</span><h3>It learns</h3><p>Machine learning joins each post to what the till sold after it, and suggests what to post next and when.</p></li>
-      <li class="rv" style="--d:0.12s"><span class="z-sm-n" aria-hidden="true">03</span><h3>Search</h3><p>Find any post, comment or review across all your pages at once.</p></li>
-      <li class="rv" style="--d:0.18s"><span class="z-sm-n" aria-hidden="true">04</span><h3>Publish to every page</h3><p>Write the post once. MiM publishes it to Instagram, Facebook and TikTok from the same dashboard.</p></li>
+      <li class="rv" style="--d:0.00s"><span class="z-sm-n" aria-hidden="true">01</span><h3>Eyes on everything</h3><p>Comments and reviews from every page land in one place, in Arabic or English.</p><img class="z-mc" src="/images/home/m-sm-1.webp" width="360" height="424" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.06s"><span class="z-sm-n" aria-hidden="true">02</span><h3>It learns</h3><p>Machine learning joins each post to what the till sold after it, and suggests what to post next and when.</p><img class="z-mc" src="/images/home/m-sm-2.webp" width="360" height="424" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.12s"><span class="z-sm-n" aria-hidden="true">03</span><h3>Search</h3><p>Find any post, comment or review across all your pages at once.</p><img class="z-mc" src="/images/home/m-sm-3.webp" width="360" height="56" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.18s"><span class="z-sm-n" aria-hidden="true">04</span><h3>Publish to every page</h3><p>Write the post once. MiM publishes it to Instagram, Facebook and TikTok from the same dashboard.</p><img class="z-mc" src="/images/home/m-sm-4.webp" width="360" height="424" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
     </ol>
   </div>
 </section>
@@ -1716,10 +1753,10 @@ a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="z-sw rv"><img class="z-hq-pic" src="/images/home/hq.webp" width="1920" height="864" alt="Four MiM screens side by side: the Academy with each staff course and who is still to train, the month's profit and loss with what is left, today's sales by hour and by branch, and the audits with branch checks, a stock audit and the permanent journal. Sample data." loading="lazy" decoding="async"></div>
     <p class="z-sw-tip" aria-hidden="true">Swipe to see more</p>
     <ol class="z-hq-list">
-      <li class="rv" style="--d:0.00s"><span class="z-hq-n" aria-hidden="true">01</span><h3>Staff e-learning</h3><p>Every course sits in the MiM Academy. You see who is trained, who is still to train and which certificate is running out.</p></li>
-      <li class="rv" style="--d:0.06s"><span class="z-hq-n" aria-hidden="true">02</span><h3>The P&amp;L</h3><p>Sales, food cost, payroll, fees and running costs in one line, for each branch and the whole group, on the same arithmetic as the owner's screen.</p></li>
-      <li class="rv" style="--d:0.12s"><span class="z-hq-n" aria-hidden="true">03</span><h3>Sales</h3><p>Today's sales hour by hour and branch by branch, against the same minute last week.</p></li>
-      <li class="rv" style="--d:0.18s"><span class="z-hq-n" aria-hidden="true">04</span><h3>Audits</h3><p>Branch checks and stock audits on the phone. Every void, refund and wage change stays on a permanent journal.</p></li>
+      <li class="rv" style="--d:0.00s"><span class="z-hq-n" aria-hidden="true">01</span><h3>Staff e-learning</h3><p>Every course sits in the MiM Academy. You see who is trained, who is still to train and which certificate is running out.</p><img class="z-mc" src="/images/home/m-hq-1.webp" width="300" height="511" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.06s"><span class="z-hq-n" aria-hidden="true">02</span><h3>The P&amp;L</h3><p>Sales, food cost, payroll, fees and running costs in one line, for each branch and the whole group, on the same arithmetic as the owner's screen.</p><img class="z-mc" src="/images/home/m-hq-2.webp" width="300" height="511" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.12s"><span class="z-hq-n" aria-hidden="true">03</span><h3>Sales</h3><p>Today's sales hour by hour and branch by branch, against the same minute last week.</p><img class="z-mc" src="/images/home/m-hq-3.webp" width="300" height="511" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.18s"><span class="z-hq-n" aria-hidden="true">04</span><h3>Audits</h3><p>Branch checks and stock audits on the phone. Every void, refund and wage change stays on a permanent journal.</p><img class="z-mc" src="/images/home/m-hq-4.webp" width="300" height="511" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
     </ol>
   </div>
 </section>
@@ -1869,6 +1906,7 @@ a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
     </div>
     <div class="z-sw rv"><img class="z-ig-pic" src="/images/home/integ.webp" width="1920" height="832" alt="Orders from Talabat, Snoonu, Rafeeq and Keeta arriving in one MiM order list beside table and pickup orders, then going to the kitchen screen, the payment gateway and the owner app. Sample data." loading="lazy" decoding="async"></div>
     <p class="z-sw-tip" aria-hidden="true">Swipe to see more</p>
+    <div class="z-mv rv"><img class="z-mv-i" src="/images/home/m-ig.webp" width="400" height="754" alt="Orders from Talabat, Snoonu, Rafeeq and Keeta arriving in one MiM order list beside table and pickup orders, then going to the kitchen screen, the payment gateway and the owner app. Sample data." loading="lazy" decoding="async"></div>
     <ul class="z-ig-list">
       <li class="rv" style="--d:0.00s"><img class="z-ig-i" src="/images/home/app-talabat.png" alt="" width="192" height="192" loading="lazy" decoding="async"><h3>Talabat</h3><p>Delivery app</p></li>
       <li class="rv" style="--d:0.05s"><img class="z-ig-i" src="/images/home/app-snoonu.png" alt="" width="192" height="192" loading="lazy" decoding="async"><h3>Snoonu</h3><p>Delivery app</p></li>

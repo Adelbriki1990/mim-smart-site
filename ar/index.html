@@ -1516,11 +1516,47 @@ img.z-ig-i{display:block;width:44px;height:44px;border-radius:12px;background:no
 .z-sw-tip::after{content:"";flex:none;width:22px;height:2px;border-radius:2px;background:currentColor;opacity:.6}
 .z-night .z-sw-tip{color:#BCA6FF}
 }
+
+.z-mc,.z-mv{display:none}
+@media (max-width:640px){
+.z-sw,.z-sw-tip{display:none}
+.z-mv{display:block;margin:0 0 6px;text-align:center}
+.z-mv-i{display:inline-block;max-width:100%;height:auto;filter:drop-shadow(0 12px 20px rgba(75,46,131,.16))}
+.z-mc{display:block;max-width:100%;height:auto;margin:16px auto 2px;filter:drop-shadow(0 10px 18px rgba(75,46,131,.16))}
+.z-night .z-mc{filter:drop-shadow(0 12px 22px rgba(0,0,0,.4))}
+}
+
+html{overflow-x:hidden}
+.showcase{overflow:hidden}
+@supports (overflow:clip){.showcase{overflow:visible;overflow-x:clip}}
+
+@media (max-width:640px) and (orientation:portrait){
+.js .flow.story .pin{padding:70px 16px 44px;gap:10px}
+.js .flow.story .rail{inset-inline-start:16px;bottom:18px}
+.js .flow.story .caps{min-height:0}
+.js .flow.story .who{font-size:11.5px;letter-spacing:.12em;gap:10px}
+html[lang="ar"].js .flow.story .who{font-size:13px;letter-spacing:0}
+.js .flow.story h3,.js .flow.story .open h1{font-size:clamp(25px,7.6vw,34px);margin-block:8px 8px}
+html[lang="ar"].js .flow.story h3,html[lang="ar"].js .flow.story .open h1{font-size:clamp(23px,6.6vw,30px);line-height:1.25}
+.js .flow.story .txt{font-size:15px;line-height:1.48}
+.js .flow.story .open .txt{display:none}
+.js .flow.story .open .z-pills{margin-top:10px;gap:6px}
+.js .flow.story .open .z-pills li{padding:6px 11px;font-size:12.5px}
+.js .flow.story .fcap .cta{margin-top:12px}
+.js .flow.story .btn{min-height:46px}
+.js .story .scene>.shot{width:min(100%,calc((100vh - 376px)*var(--r,1.2)));width:min(100%,calc((100svh - 376px)*var(--r,1.2)))}
+}
+@supports (width:1cqw){
+@media (max-width:640px) and (orientation:portrait){
+.js .flow.story .scenes{container-type:size}
+.js .story .scene>.shot{width:min(100cqw,calc(100cqh*var(--r,1.2)))}
+}
+}
 /* ---- live pages ---- */
 a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
 .wa[hidden]{display:none}
 .z-reach a.mail{color:inherit;text-decoration:none}
-.z-form .hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
+.z-form .hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1655,10 +1691,11 @@ a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
     </div>
     <div class="z-sw rv"><img class="z-mn-pic" src="/images/home/dish.webp" width="1920" height="864" alt="طبق واحد في MiM: كرودو القاروص مع وصفته وتكلفة كل مكوّن، وتكلفة الحصة والهامش وتكلفة الطعام، ومسببات الحساسية وفق قائمة الخليج الـ14، والقيم الغذائية للحصة. بيانات تجريبية." loading="lazy" decoding="async"></div>
     <p class="z-sw-tip" aria-hidden="true">اسحب لرؤية المزيد</p>
+    <div class="z-mv rv"><img class="z-mv-i" src="/images/home/m-mn-0.webp" width="300" height="446" alt="طبق واحد في MiM: كرودو القاروص مع وصفته وتكلفة كل مكوّن، وتكلفة الحصة والهامش وتكلفة الطعام، ومسببات الحساسية وفق قائمة الخليج الـ14، والقيم الغذائية للحصة. بيانات تجريبية." loading="lazy" decoding="async"></div>
     <ol class="z-mn-list">
-      <li class="rv" style="--d:0.00s"><span class="z-mn-n" aria-hidden="true">01</span><h3>التكلفة</h3><p>كل وصفة تعطيك تكلفة الحصة وهامشها على سعر القائمة.</p></li>
-      <li class="rv" style="--d:0.06s"><span class="z-mn-n" aria-hidden="true">02</span><h3>إعلان مسببات الحساسية</h3><p>كل مكوّن يُجاب عنه مقابل فئات الحساسية الـ14 الخليجية. الخانة الفارغة لا تُعد آمنة أبداً.</p></li>
-      <li class="rv" style="--d:0.12s"><span class="z-mn-n" aria-hidden="true">03</span><h3>القيم الغذائية</h3><p>الطاقة والبروتين والكربوهيدرات والدهون لكل طبق في القائمة.</p></li>
+      <li class="rv" style="--d:0.00s"><span class="z-mn-n" aria-hidden="true">01</span><h3>التكلفة</h3><p>كل وصفة تعطيك تكلفة الحصة وهامشها على سعر القائمة.</p><img class="z-mc" src="/images/home/m-mn-1.webp" width="400" height="480" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.06s"><span class="z-mn-n" aria-hidden="true">02</span><h3>إعلان مسببات الحساسية</h3><p>كل مكوّن يُجاب عنه مقابل فئات الحساسية الـ14 الخليجية. الخانة الفارغة لا تُعد آمنة أبداً.</p><img class="z-mc" src="/images/home/m-mn-2.webp" width="348" height="232" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.12s"><span class="z-mn-n" aria-hidden="true">03</span><h3>القيم الغذائية</h3><p>الطاقة والبروتين والكربوهيدرات والدهون لكل طبق في القائمة.</p><img class="z-mc" src="/images/home/m-mn-3.webp" width="348" height="232" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
     </ol>
   </div>
 </section>
@@ -1676,10 +1713,10 @@ a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
     <p class="z-sw-tip" aria-hidden="true">اسحب لرؤية المزيد</p>
     <ol class="z-ly-steps">
       <li class="rv" style="--d:0.00s"><span class="z-ly-n" aria-hidden="true">01</span><h3>نقاط على كل فاتورة</h3><p>كل فاتورة مدفوعة تكسب نقاطاً. يضيف الضيف بطاقتك من الفاتورة، بلا تطبيق منفصل.</p></li>
-      <li class="rv" style="--d:0.05s"><span class="z-ly-n" aria-hidden="true">02</span><h3>الذكاء الاصطناعي يختار من تدعوه</h3><p>ذكاء MiM يرى من توقف عن الزيارة ويقترح له عرضاً ليعود.</p></li>
-      <li class="rv" style="--d:0.10s"><span class="z-ly-n" aria-hidden="true">03</span><h3>أنت توافق</h3><p>لا يصل شيء إلى الضيف دون موافقة المالك.</p></li>
-      <li class="rv" style="--d:0.15s"><span class="z-ly-n" aria-hidden="true">04</span><h3>يصل إلى هاتفه</h3><p>العرض المعتمد يظهر على هاتف الضيف، على بطاقتك أنت.</p></li>
-      <li class="rv" style="--d:0.20s"><span class="z-ly-n" aria-hidden="true">05</span><h3>ترى ما باعه</h3><p>تُحسب النتائج من الكاشير، أثناء العرض مقابل ما قبله.</p></li>
+      <li class="rv" style="--d:0.05s"><span class="z-ly-n" aria-hidden="true">02</span><h3>الذكاء الاصطناعي يختار من تدعوه</h3><p>ذكاء MiM يرى من توقف عن الزيارة ويقترح له عرضاً ليعود.</p><img class="z-mc" src="/images/home/m-ly-2.webp" width="350" height="330" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.10s"><span class="z-ly-n" aria-hidden="true">03</span><h3>أنت توافق</h3><p>لا يصل شيء إلى الضيف دون موافقة المالك.</p><img class="z-mc" src="/images/home/m-ly-3.webp" width="250" height="72" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.15s"><span class="z-ly-n" aria-hidden="true">04</span><h3>يصل إلى هاتفه</h3><p>العرض المعتمد يظهر على هاتف الضيف، على بطاقتك أنت.</p><img class="z-mc" src="/images/home/m-ly-4.webp" width="216" height="454" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.20s"><span class="z-ly-n" aria-hidden="true">05</span><h3>ترى ما باعه</h3><p>تُحسب النتائج من الكاشير، أثناء العرض مقابل ما قبله.</p><img class="z-mc" src="/images/home/m-ly-5.webp" width="350" height="416" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
     </ol>
   </div>
 </section>
@@ -1696,10 +1733,10 @@ a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="z-sw rv"><img class="z-sm-pic" src="/images/home/social.webp" width="1920" height="864" alt="لوحة وسائل التواصل في MiM: تعليقات وتقييمات من إنستغرام وجوجل وتيك توك وفيسبوك في مكان واحد، ومخطط يبيّن أي يوم يبيع فيه الطبق أكثر مع وقت مقترح للنشر، وبحث في كل الصفحات، ومنشورات الأسبوع تُنشر على كل صفحة من MiM. بيانات تجريبية." loading="lazy" decoding="async"></div>
     <p class="z-sw-tip" aria-hidden="true">اسحب لرؤية المزيد</p>
     <ol class="z-sm-list">
-      <li class="rv" style="--d:0.00s"><span class="z-sm-n" aria-hidden="true">01</span><h3>عين على كل شيء</h3><p>التعليقات والتقييمات من كل صفحة تصل إلى مكان واحد، بالعربية أو الإنجليزية.</p></li>
-      <li class="rv" style="--d:0.06s"><span class="z-sm-n" aria-hidden="true">02</span><h3>يتعلم</h3><p>التعلم الآلي يربط كل منشور بما باعه الكاشير بعده، ويقترح ما تنشره لاحقاً ومتى.</p></li>
-      <li class="rv" style="--d:0.12s"><span class="z-sm-n" aria-hidden="true">03</span><h3>بحث</h3><p>اعثر على أي منشور أو تعليق أو تقييم في كل صفحاتك دفعة واحدة.</p></li>
-      <li class="rv" style="--d:0.18s"><span class="z-sm-n" aria-hidden="true">04</span><h3>انشر على كل صفحة</h3><p>اكتب المنشور مرة واحدة، ويقوم MiM بنشره على إنستغرام وفيسبوك وتيك توك من اللوحة نفسها.</p></li>
+      <li class="rv" style="--d:0.00s"><span class="z-sm-n" aria-hidden="true">01</span><h3>عين على كل شيء</h3><p>التعليقات والتقييمات من كل صفحة تصل إلى مكان واحد، بالعربية أو الإنجليزية.</p><img class="z-mc" src="/images/home/m-sm-1.webp" width="360" height="424" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.06s"><span class="z-sm-n" aria-hidden="true">02</span><h3>يتعلم</h3><p>التعلم الآلي يربط كل منشور بما باعه الكاشير بعده، ويقترح ما تنشره لاحقاً ومتى.</p><img class="z-mc" src="/images/home/m-sm-2.webp" width="360" height="424" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.12s"><span class="z-sm-n" aria-hidden="true">03</span><h3>بحث</h3><p>اعثر على أي منشور أو تعليق أو تقييم في كل صفحاتك دفعة واحدة.</p><img class="z-mc" src="/images/home/m-sm-3.webp" width="360" height="56" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.18s"><span class="z-sm-n" aria-hidden="true">04</span><h3>انشر على كل صفحة</h3><p>اكتب المنشور مرة واحدة، ويقوم MiM بنشره على إنستغرام وفيسبوك وتيك توك من اللوحة نفسها.</p><img class="z-mc" src="/images/home/m-sm-4.webp" width="360" height="424" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
     </ol>
   </div>
 </section>
@@ -1716,10 +1753,10 @@ a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="z-sw rv"><img class="z-hq-pic" src="/images/home/hq.webp" width="1920" height="864" alt="أربع شاشات من MiM جنباً إلى جنب: الأكاديمية مع دورات الموظفين ومن لم يتدرب بعد، وأرباح وخسائر الشهر مع ما تبقى، ومبيعات اليوم بالساعة وبالفرع، والتدقيق مع فحوص الفروع وجرد المخزون والسجل الدائم. بيانات تجريبية." loading="lazy" decoding="async"></div>
     <p class="z-sw-tip" aria-hidden="true">اسحب لرؤية المزيد</p>
     <ol class="z-hq-list">
-      <li class="rv" style="--d:0.00s"><span class="z-hq-n" aria-hidden="true">01</span><h3>التعلم الإلكتروني للموظفين</h3><p>كل دورة موجودة في أكاديمية MiM. ترى من أتم تدريبه ومن لم يتدرب بعد وأي شهادة توشك على الانتهاء.</p></li>
-      <li class="rv" style="--d:0.06s"><span class="z-hq-n" aria-hidden="true">02</span><h3>الأرباح والخسائر</h3><p>المبيعات وتكلفة الطعام والرواتب والرسوم والمصاريف التشغيلية في سطر واحد، لكل فرع وللمجموعة كلها، بالحساب نفسه الذي تعمل به شاشة المالك.</p></li>
-      <li class="rv" style="--d:0.12s"><span class="z-hq-n" aria-hidden="true">03</span><h3>المبيعات</h3><p>مبيعات اليوم ساعة بساعة وفرعاً بفرع، مقارنة بالدقيقة نفسها من الأسبوع الماضي.</p></li>
-      <li class="rv" style="--d:0.18s"><span class="z-hq-n" aria-hidden="true">04</span><h3>التدقيق</h3><p>فحوص الفروع وجرد المخزون على الهاتف. كل إلغاء واسترجاع وتغيير في الأجور يبقى في سجل دائم.</p></li>
+      <li class="rv" style="--d:0.00s"><span class="z-hq-n" aria-hidden="true">01</span><h3>التعلم الإلكتروني للموظفين</h3><p>كل دورة موجودة في أكاديمية MiM. ترى من أتم تدريبه ومن لم يتدرب بعد وأي شهادة توشك على الانتهاء.</p><img class="z-mc" src="/images/home/m-hq-1.webp" width="300" height="511" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.06s"><span class="z-hq-n" aria-hidden="true">02</span><h3>الأرباح والخسائر</h3><p>المبيعات وتكلفة الطعام والرواتب والرسوم والمصاريف التشغيلية في سطر واحد، لكل فرع وللمجموعة كلها، بالحساب نفسه الذي تعمل به شاشة المالك.</p><img class="z-mc" src="/images/home/m-hq-2.webp" width="300" height="511" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.12s"><span class="z-hq-n" aria-hidden="true">03</span><h3>المبيعات</h3><p>مبيعات اليوم ساعة بساعة وفرعاً بفرع، مقارنة بالدقيقة نفسها من الأسبوع الماضي.</p><img class="z-mc" src="/images/home/m-hq-3.webp" width="300" height="511" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
+      <li class="rv" style="--d:0.18s"><span class="z-hq-n" aria-hidden="true">04</span><h3>التدقيق</h3><p>فحوص الفروع وجرد المخزون على الهاتف. كل إلغاء واسترجاع وتغيير في الأجور يبقى في سجل دائم.</p><img class="z-mc" src="/images/home/m-hq-4.webp" width="300" height="511" alt="" aria-hidden="true" loading="lazy" decoding="async"></li>
     </ol>
   </div>
 </section>
@@ -1869,6 +1906,7 @@ a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
     </div>
     <div class="z-sw rv"><img class="z-ig-pic" src="/images/home/integ.webp" width="1920" height="832" alt="طلبات من طلبات وسنونو ورفيق وكيتا تصل إلى قائمة طلبات واحدة في MiM بجانب طلبات الطاولات والاستلام، ثم تذهب إلى شاشة المطبخ وبوابة الدفع وتطبيق المالك. بيانات تجريبية." loading="lazy" decoding="async"></div>
     <p class="z-sw-tip" aria-hidden="true">اسحب لرؤية المزيد</p>
+    <div class="z-mv rv"><img class="z-mv-i" src="/images/home/m-ig.webp" width="400" height="754" alt="طلبات من طلبات وسنونو ورفيق وكيتا تصل إلى قائمة طلبات واحدة في MiM بجانب طلبات الطاولات والاستلام، ثم تذهب إلى شاشة المطبخ وبوابة الدفع وتطبيق المالك. بيانات تجريبية." loading="lazy" decoding="async"></div>
     <ul class="z-ig-list">
       <li class="rv" style="--d:0.00s"><img class="z-ig-i" src="/images/home/app-talabat.png" alt="" width="192" height="192" loading="lazy" decoding="async"><h3>طلبات</h3><p>تطبيق توصيل</p></li>
       <li class="rv" style="--d:0.05s"><img class="z-ig-i" src="/images/home/app-snoonu.png" alt="" width="192" height="192" loading="lazy" decoding="async"><h3>سنونو</h3><p>تطبيق توصيل</p></li>
