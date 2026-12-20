@@ -1572,6 +1572,12 @@ html[lang="ar"].js .flow.story h3,html[lang="ar"].js .flow.story .open h1{font-s
 .js .story .lv-l .lv-m{display:block;flex:none;box-sizing:border-box;width:min(100cqw,calc(86cqh*var(--a,1.2)));height:auto;max-width:none;border:5px solid #1B1638;border-radius:18px;box-shadow:0 16px 30px rgba(42,27,92,.24)}
 .js .story .lv-p>.lv-c[src*="-2.webp"]{display:block;left:21%;top:auto;bottom:-14px;width:58%}
 .js .story .lv-l>.lv-c[src*="-1.webp"]{display:block;left:auto;right:0;top:auto;bottom:-12px;width:42%}
+
+.js .flow.story.z-fit .caps{height:var(--capm);grid-template-rows:minmax(0,1fr)}
+.js .flow.story.z-fit .fcap{align-self:start}
+.js .flow.story.z-fit .fcap.open{align-self:end}
+.js .flow.story.z-fit .scene[data-s="0"]{align-self:start}
+.js .flow.story.z-fit .scene[data-s="0"]>.shot{width:min(100cqw,calc((100cqh - var(--od,0px))*var(--r,1.2)))}
 }
 }
 /* ---- live pages ---- */
@@ -2280,6 +2286,17 @@ a.langbtn{display:inline-flex;align-items:center;text-decoration:none}
     });
   }
 })();
+</script>
+<script>
+/* phones: give the story's screens the room the words do not need */
+(function(){var st=document.querySelector('.flow.story');if(!st||!window.matchMedia||!window.CSS||!CSS.supports||!CSS.supports('width','1cqw'))return;
+var caps=st.querySelector('.caps');if(!caps)return;var mq=matchMedia('(max-width:640px) and (orientation:portrait)');
+function fit(){st.classList.remove('z-fit');st.style.removeProperty('--capm');st.style.removeProperty('--od');if(!mq.matches)return;
+st.classList.add('z-fit');st.style.setProperty('--capm','auto');var m=0,o=0,f=caps.querySelectorAll('.fcap');
+for(var i=0;i<f.length;i++){var h=f[i].offsetHeight;if(f[i].classList.contains('open'))o=h;else if(h>m)m=h}
+if(!m||!o||o<=m){st.classList.remove('z-fit');st.style.removeProperty('--capm');return}
+st.style.setProperty('--capm',m+'px');st.style.setProperty('--od',(o-m)+'px')}
+fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
 </script>
 </body>
 </html>
