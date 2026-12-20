@@ -15,7 +15,7 @@ var SETS=[
 var IDS=['goal','paper','menu','loyalty','social','control','departments','office','integrations','who','qatar','start','pricing','faq','contact'];
 var STORY=[0,.9,1.75,2.6,3.45,4.3,5.15,6,6.85,7.7,8.55,9.4,10.2,11.1,12];
 var host=document.getElementById('host'),root=host.attachShadow({mode:'closed'}),lab=document.getElementById('lab');
-var si=+(new URLSearchParams(location.search).get('s')||0),fr=[],num='',st=0;
+var si=+(new URLSearchParams(location.search).get('s')||0),fr=[],num='',st=0,sx=-1;
 function build(){root.innerHTML='<style>div{display:flex;gap:8px;align-items:flex-start;padding:4px}iframe{border:0;background:#fff;flex:none}</style><div></div>';fr=[];
  var d=root.querySelector('div');SETS[si].f.forEach(function(a){var i=document.createElement('iframe');i.src=a[0]+'?v='+Date.now();i.width=a[1];i.height=a[2];d.appendChild(i);fr.push(i)});lab.textContent='set '+SETS[si].n;st=0}
 function each(fn){fr.forEach(function(i,k){try{fn(i.contentWindow,i.contentDocument,k)}catch(e){lab.textContent='err '+e}})}
@@ -32,6 +32,9 @@ addEventListener('keydown',function(e){var k=e.key;
  else if(k==='i'){sec(v||0,1.7)}
  else if(k==='j'){each(function(w){w.scrollBy({top:.85*w.innerHeight,behavior:'instant'})});lab.textContent='down'}
  else if(k==='k'){each(function(w){w.scrollBy({top:-.85*w.innerHeight,behavior:'instant'})});lab.textContent='up'}
+ else if(k==='x'){each(function(w,d){var e=d.createElement('style');e.textContent='*,*::before,*::after{transition:none!important;animation:none!important}';d.head.appendChild(e)});lab.textContent='still'}
+ else if(k==='n'){st=v!==null?v:st+1;story(st)}
+ else if(k==='b'){sx=v!==null?v:sx+1;sec(sx,0)}
  else if(k==='z'){to(function(){return 0});lab.textContent='top'}
  else if(k==='w'){var o=[];each(function(w,d,n){var de=d.documentElement;var r='f'+n+' sw'+de.scrollWidth+' cw'+de.clientWidth+' sx'+w.scrollX+' h'+de.scrollHeight;
    if(de.scrollWidth>de.clientWidth){var c=0;d.querySelectorAll('body *').forEach(function(x){var b=x.getBoundingClientRect();if(b.right>de.clientWidth+1&&c<4&&b.width>0){c++;r+=' ['+x.tagName+'.'+String(x.className).slice(0,30)+' r'+Math.round(b.right)+']'}})}o.push(r)});lab.textContent=o.join('\n')}
