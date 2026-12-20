@@ -7,7 +7,7 @@
 <div id="host"></div>
 <script>
 (function(){
-var sizes=[[360,620],[390,664],[430,740]],srcs=['/t/','/t/ar/','/','/ar/'],si=0,ki=0,frames=[];
+var sizes=[[360,620],[390,664],[430,740]],srcs=['/t/','/t/ar/','/','/ar/'],si=0,ki=0,frames=[],buf='';
 var stops=[['',0],['',.9],['',1.75],['',3.45],['',5.15],['',6],['',8.55],['',10.2],
  ['goal',0],['paper',0],['paper',1],['menu',0],['menu',.8],['menu',1.6],['menu',2.4],
  ['loyalty',0],['loyalty',.8],['loyalty',1.6],['loyalty',2.4],['loyalty',3.2],
@@ -27,6 +27,8 @@ document.addEventListener('keydown',function(e){
  if(e.key==='n')ki=Math.min(stops.length-1,ki+1);else if(e.key==='p')ki=Math.max(0,ki-1);
  else if(e.key==='a'){si=(si+1)%srcs.length;load();return}
  else if(e.key==='z'){ki=0}
+ else if(/^[0-9]$/.test(e.key)){buf+=e.key;return}
+ else if(e.key==='g'){ki=Math.min(stops.length-1,parseInt(buf||'0',10));buf=''}
  else if(e.key==='w'){var out=[];frames.forEach(function(f){try{var w=f.contentWindow,d=w.document,de=d.documentElement,cw=de.clientWidth,y=w.scrollY;
   w.scrollTo(60,y);var sx=w.scrollX;w.scrollTo(0,y);var bad=[];
   [].forEach.call(d.querySelectorAll('body *'),function(el){var r=el.getBoundingClientRect();if(!r.width||!r.height)return;var o=Math.max(r.right-cw,-r.left);
