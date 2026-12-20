@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <title>Phone check</title>
-<style>body{margin:0;background:#e9e9ee;font:12px/1.2 system-ui,sans-serif}#lab{margin:0;padding:2px 6px;color:#333}</style></head><body>
+<style>body{margin:0;background:#e9e9ee;font:12px/1.2 system-ui,sans-serif}#lab{margin:0;padding:2px 6px;color:#333;max-height:28px;overflow:hidden}</style></head><body>
 <p id="lab">-</p>
 <div id="host"></div>
 <script>
@@ -26,7 +26,15 @@ function load(){row.innerHTML='';frames=[];sizes.forEach(function(z){var f=docum
 document.addEventListener('keydown',function(e){
  if(e.key==='n')ki=Math.min(stops.length-1,ki+1);else if(e.key==='p')ki=Math.max(0,ki-1);
  else if(e.key==='a'){si=(si+1)%srcs.length;load();return}
- else if(e.key==='z'){ki=0}else return;
+ else if(e.key==='z'){ki=0}
+ else if(e.key==='w'){var out=[];frames.forEach(function(f){try{var w=f.contentWindow,d=w.document,de=d.documentElement,cw=de.clientWidth,y=w.scrollY;
+  w.scrollTo(60,y);var sx=w.scrollX;w.scrollTo(0,y);var bad=[];
+  [].forEach.call(d.querySelectorAll('body *'),function(el){var r=el.getBoundingClientRect();if(!r.width||!r.height)return;var o=Math.max(r.right-cw,-r.left);
+   if(o>1){var cs=w.getComputedStyle(el);bad.push([Math.round(o),el.tagName.toLowerCase()+(el.id?'#'+el.id:'')+'.'+String(el.className&&el.className.baseVal!==undefined?el.className.baseVal:el.className).split(' ').slice(0,2).join('.')+'/'+cs.position])}});
+  bad.sort(function(a,b){return b[0]-a[0]});
+  out.push('['+cw+' sw'+de.scrollWidth+' bsw'+d.body.scrollWidth+' sx'+sx+' n'+bad.length+': '+bad.slice(0,14).map(function(b){return b[0]+' '+b[1]}).join(' | ')+']')}catch(err){out.push('err '+err)}});
+  lab.textContent=out.join('  ');return}
+ else return;
  frames.forEach(place);label()});
 load();
 })();
